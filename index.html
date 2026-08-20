@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Азбука Морзе</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f5f5f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            padding: 32px 28px;
+            max-width: 560px;
+            width: 100%;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #1d1d1f;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #86868b;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 16px 18px;
+            font-size: 16px;
+            font-family: "SF Mono", "Courier New", monospace;
+            border: 1.5px solid #d2d2d7;
+            border-radius: 12px;
+            background: #fafafc;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #0071e3;
+            background: #ffffff;
+        }
+
+        textarea::placeholder {
+            color: #aeaeb2;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .button-group .row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            min-width: 80px;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            background: #e8e8ed;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: #0071e3;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background: #005bb5;
+        }
+
+        .btn-secondary {
+            background: #f5f5f7;
+            color: #1d1d1f;
+        }
+
+        .btn-secondary:hover {
+            background: #e8e8ed;
+        }
+
+        .btn-success {
+            background: #34c759;
+            color: #ffffff;
+        }
+
+        .btn-success:hover {
+            background: #28a745;
+        }
+
+        .btn-danger {
+            background: #ff3b30;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: #d63031;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #0071e3;
+            border: 1.5px solid #0071e3;
+        }
+
+        .btn-outline:hover {
+            background: #f0f7ff;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 14px 18px;
+            background: #f8f8fa;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #6e6e73;
+            line-height: 1.6;
+        }
+
+        .info code {
+            background: #e8e8ed;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #1d1d1f;
+        }
+
+        .separator {
+            width: 100%;
+            height: 1px;
+            background: #d2d2d7;
+            margin: 6px 0 10px 0;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 16px;
+            }
+
+            .title {
+                font-size: 22px;
+            }
+
+            button {
+                padding: 12px 14px;
+                font-size: 15px;
+                min-width: 60px;
+            }
+
+            textarea {
+                height: 110px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="title">Азбука Морзе</h1>
+        <p class="subtitle">Переклад тексту та зворотне декодування</p>
+
+        <textarea id="inputText" placeholder="Введіть текст або код Морзе..."></textarea>
+
+        <div class="button-group">
+            <div class="row">
+                <button class="btn-primary" id="toMorse">Текст → Морзе</button>
+                <button class="btn-success" id="toText">Морзе → Текст</button>
+            </div>
+            <div class="row">
+                <button class="btn-outline" id="swapBtn">Змінити регістр</button>
+                <button class="btn-danger" id="clearBtn">Очистити</button>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>Підтримується:</strong> українська, російська, латиниця, цифри, розділові знаки.<br>
+            У Морзе використовуйте <code>.</code> (крапка) та <code>-</code> (тире).<br>
+            Між літерами — пробіл, між словами — <code>/</code>.
+        </div>
+    </div>
+
+    <script>
+        // Повний словник Морзе
+        const morseMap = {
+            // Латиниця
+            'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.',
+            'G': '--.', 'H': '....', 'I': '..', 'J': '.---', 'K': '-.-', 'L': '.-..',
+            'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.',
+            'S': '...', 'T': '-', 'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-',
+            'Y': '-.--', 'Z': '--..',
+            // Цифри
+            '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-',
+            '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+            // Українська
+            'А': '.-', 'Б': '-...', 'В': '.--', 'Г': '--.', 'Ґ': '--.',
+            'Д': '-..', 'Е': '.', 'Є': '..-..', 'Ж': '...-', 'З': '--..',
+            'И': '..', 'І': '..', 'Ї': '.---.', 'Й': '.---', 'К': '-.-',
+            'Л': '.-..', 'М': '--', 'Н': '-.', 'О': '---', 'П': '.--.',
+            'Р': '.-.', 'С': '...', 'Т': '-', 'У': '..-', 'Ф': '..-.',
+            'Х': '....', 'Ц': '-.-.', 'Ч': '---.', 'Ш': '----', 'Щ': '--.-',
+            'Ь': '-..-', 'Ю': '..--', 'Я': '.-.-',
+            // Російська
+            'Ы': '-.--', 'Э': '..-..', 'Ъ': '--.--',
+            // Розділові знаки
+            ' ': '/', '.': '.-.-.-', ',': '--..--', '?': '..--..',
+            '!': '-.-.--', '-': '-....-', '—': '-....-', ':': '---...',
+            ';': '-.-.-.', '(': '-.--.', ')': '-.--.-', '"': '.-..-.',
+            '&': '.-...', '@': '.--.-.', '=': '-...-', '+': '.-.-.'
+        };
+
+        // Зворотній словник
+        const reverseMorse = {};
+        for (let [key, val] of Object.entries(morseMap)) {
+            if (!reverseMorse[val]) {
+                reverseMorse[val] = key;
+            }
+        }
+
+        const input = document.getElementById('inputText');
+
+        // Текст → Морзе
+        document.getElementById('toMorse').addEventListener('click', () => {
+            const text = input.value.toUpperCase();
+            const result = text.split('').map(char => morseMap[char] || '?').join(' ');
+            input.value = result;
+        });
+
+        // Морзе → Текст
+        document.getElementById('toText').addEventListener('click', () => {
+            const morse = input.value.trim();
+            const words = morse.split(' / ');
+            const result = words.map(word => {
+                const letters = word.split(' ');
+                return letters.map(code => reverseMorse[code] || '?').join('');
+            }).join(' ');
+            input.value = result;
+        });
+
+        // Очистити
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            input.value = '';
+        });
+
+        // Змінити регістр
+        document.getElementById('swapBtn').addEventListener('click', () => {
+            const text = input.value;
+            const swapped = text.split('').map(char => {
+                return char === char.toUpperCase() ? char.toLowerCase() : char.toUpperCase();
+            }).join('');
+            input.value = swapped;
+        });
+    </script>
+
+</body>
+</html>
